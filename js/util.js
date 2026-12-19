@@ -57,3 +57,6 @@ function alphaColour(hex, a) {
   const c = hexToRgb(hex);
   return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
 }
+
+// true on a phone or tablet (touch screen, no hover): texts say "tap" instead of "press a key"
+const TOUCH = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);

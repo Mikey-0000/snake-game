@@ -19,7 +19,8 @@ It started as a pygame snake script and became a browser game, taking its struct
 7. **Themes:** I started with dark themes, switched to pastel ones, then gave each one a full "skin": its own snake, food, rocks, board pattern, animations, page styling and sound. Notebook (lined paper, pen-drawn) was kept from the first version.
 8. **One shared layout:** every theme uses exactly the same layout and sizes, and the whole page scales to fit the window so nothing is cut off at any window size.
 9. **One font:** after trying several font families, the whole game uses Press Start 2P, bundled in `fonts/` so it works offline.
-10. **A watermark** with my GitHub name is drawn on the board.
+10. **Phone support:** under 1020px wide the page switches to a compact touch layout: scrolling mode row, a score strip, the board, big on-screen arrows (or swipe on the board), tap to start, resume and restart, and a sideways layout for landscape. It never scrolls sideways, and the extra cards sit below the game.
+11. **A watermark** with my GitHub name is drawn on the board.
 
 Made by [Mikey-0000](https://github.com/Mikey-0000)
 
@@ -27,7 +28,7 @@ Made by [Mikey-0000](https://github.com/Mikey-0000)
 
 **Modes** (keys 1 to 8): **Classic** (walls kill), **Wrap** (walls wrap round), **Maze** (rocks appear as you grow), **Ultra 2:00** (best score in two minutes), **Zen** (no dying: a bite only costs you the tail), **Daily** (same apples for everyone today, fresh board each day), **Chaos** (everything below switched on), **Sprint 30** (reach length 30 as fast as you can; the fastest time wins).
 
-**Play:** arrow keys or WASD, or swipe / on-screen arrows on a phone. Quick double-turns are buffered so tight corners work. A run starts on your first key press. P pauses (alt-tab pauses too), R restarts, M mutes, U toggles music, T changes theme, V watches your last moments after dying.
+**Play:** arrow keys or WASD. On a phone, swipe on the board or use the on-screen arrows; tap the board to start, resume or play again. Quick double-turns are buffered so tight corners work. A run starts on your first key press. P pauses (alt-tab pauses too), R restarts, M mutes, U toggles music, T changes theme, V watches your last moments after dying.
 
 **Scoring:** 10 points per apple. Eat again within 3 seconds to build a combo up to x5. A golden star shows up every 5 apples for 7 seconds: +50 and two extra segments. The snake speeds up every 3 apples.
 

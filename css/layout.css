@@ -100,24 +100,84 @@ body.reduce #boardWrap.danger { animation: none; box-shadow: 0 0 0 5px #ff2a3d; 
   background: rgba(255,42,61,0.9); color: #fff;
 }
 #replayTag.show { display: block; }
+#replayTag .t { display: none; }
+@media (hover: none) and (pointer: coarse) { #replayTag .k { display: none; } #replayTag .t { display: inline; } }
 
-/* small screens: one column (the page is not scaled here) */
+/* PHONES AND SMALL SCREENS (under 1020px wide): a compact one-column layout built for thumbs.
+   Top to bottom: title + scrolling mode row, score strip, board, on-screen arrows, buttons, then the extra cards.
+   The page is not scaled here. */
 @media (max-width: 1019px) {
-  #app { padding: 16px 12px 0; }
-  .top { height: auto; flex-wrap: wrap; }
-  .pills { flex-wrap: wrap; }
-  .grid { grid-template-columns: 1fr; }
-  .stage { order: -1; }
-  .left { display: grid; grid-template-columns: repeat(2, 1fr); }
-  .left .list { grid-column: span 2; }
-  .right { display: grid; grid-template-columns: repeat(2, 1fr); }
-  .btns { flex-wrap: wrap; }
-}
-@media (hover: none) and (pointer: coarse) {
-  #touch { display: grid; grid-template-columns: repeat(3, 64px); grid-template-areas: ". up ." "left down right"; gap: 8px; justify-content: center; margin-top: 14px; }
-  #touch button { height: 56px; font-size: 20px; border-radius: 14px; }
+  html, body { overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+  body { -webkit-user-select: none; user-select: none; }
+  input { -webkit-user-select: text; user-select: text; font-size: 16px; }   /* 16px stops iOS zooming into the name box */
+  body[data-theme] {
+    --fs-cap: 8px; --fs-label: 8px; --fs-btn: 8px; --fs-num: 12px; --fs-big: 18px; --fs-row2: 12px; --fs-combo: 10px;
+    --fs-logo: 15px; --fs-h2: clamp(16px, 5.5vw, 26px); --fs-body: 8px; --fs-ov: 8px;
+  }
+  #app { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); min-width: 0; }
+
+  .top { height: 36px; margin-bottom: 8px; gap: 10px; flex-wrap: nowrap; }
+  .logo { flex: 0 0 auto; line-height: 36px; letter-spacing: 0.08em; }
+  .pills { flex: 1 1 auto; min-width: 0; overflow-x: auto; flex-wrap: nowrap; padding: 4px 2px 8px; margin: -4px 0 -8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pills::-webkit-scrollbar { display: none; }
+  .pill { flex: 0 0 auto; height: 30px; line-height: 26px; padding: 0 12px; }
+
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .left, .right { display: contents; }                 /* let every card be placed on the one phone grid */
+  .card { margin: 0; padding: 4px 10px; border-width: 3px; border-radius: 12px; }
+  .cap, .card h3 { line-height: 16px; }
+  .card b { line-height: 22px; }
+  .card.big b { line-height: 26px; height: 26px; }
+  .card b.combo { line-height: 14px; }
+  .meter { margin: 3px 0; height: 6px; }
+  .row2 { gap: 8px; }
+  dl { grid-auto-rows: 20px; }
+  dt, dd, .lb li { line-height: 20px; }
+  .lb { height: auto; min-height: 20px; }
+  .lb li { height: 20px; }
+  .swatches { grid-auto-rows: 28px; }
+  .swatch { height: 20px; }
+
+  /* order: score strip, board, then the rest */
+  .left > .card.big:nth-child(1) { order: 1; grid-column: span 2; }
+  .left > .card.big:nth-child(2) { order: 1; grid-column: span 2; }
+  .left > .row2 { order: 2; grid-column: span 2; }
+  .left > .card:nth-child(4) { order: 2; grid-column: span 2; }
+  .stage { order: 3; grid-column: 1 / -1; display: flex; flex-direction: column; }
+  .left > .card.list { order: 4; grid-column: 1 / -1; }
+  .right > .card { order: 5; grid-column: 1 / -1; }
+  .right > .card:nth-child(1) { order: 4; }
+  .right > .keys { display: none; }                    /* keyboard help is no use on a phone */
+
+  #boardWrap { box-shadow: 0 0 0 2px var(--accent), 0 0 18px color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 10px; }
+  .ovbox { padding: 10px 12px; max-width: 92%; }
+  .ovbox p { margin-top: 6px; line-height: 1.5; }
+  #nameForm { margin-top: 8px; }
+  .chip { font-size: 8px; line-height: 16px; padding: 0 6px; }
+  #effects { bottom: 6px; gap: 4px; }
+
+  /* on-screen arrows: big and always shown */
+  #touch { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-areas: ". up ." "left down right"; gap: 8px; width: min(100%, 280px); margin: 12px auto 0; order: 2; }
+  #touch button { height: 60px; font-size: 22px; border-radius: 16px; touch-action: none; }
   #touch [data-dir=UP] { grid-area: up; } #touch [data-dir=LEFT] { grid-area: left; }
   #touch [data-dir=DOWN] { grid-area: down; } #touch [data-dir=RIGHT] { grid-area: right; }
+  .btns { order: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .btns button { height: 32px; line-height: 28px; }
+  .foot { margin-top: 12px; }
+}
+
+/* phone held sideways: board on the left, arrows and buttons on the right, nothing to scroll for the game itself */
+@media (max-width: 1019px) and (orientation: landscape) and (max-height: 520px) {
+  #app { padding-top: max(6px, env(safe-area-inset-top)); }
+  .top { height: 32px; margin-bottom: 6px; }
+  .left > .row2, .left > .card:nth-child(4) { display: none; }
+  .left > .card.big:nth-child(1), .left > .card.big:nth-child(2) { grid-column: span 2; }
+  .grid { gap: 6px; }
+  .stage { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; }
+  #boardWrap { grid-row: 1 / span 2; width: calc((100dvh - 118px) * 1.5); max-width: 100%; margin-top: 4px; }
+  #touch { grid-column: 2; grid-row: 1; margin: 0 auto; width: min(100%, 240px); }
+  #touch button { height: 50px; }
+  .btns { grid-column: 2; grid-row: 2; margin-top: 4px; align-self: start; }
 }
 
 /* one font per theme (--font in css/themes.css), used for everything; text sizes come from the theme's --fs-* values */

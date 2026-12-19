@@ -38,12 +38,15 @@ function onKeyDown(e) {
 function bindSwipe() {
   const wrap = $('boardWrap');
   let sx = 0, sy = 0, tracking = false;
-  wrap.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; tracking = true; }, { passive: true });
+  wrap.addEventListener('touchstart', (e) => {
+    if (e.target.closest && e.target.closest('input, button, form')) { tracking = false; return; }   // tapping Save, the name box or Watch replay is not a swipe
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; tracking = true;
+  }, { passive: true });
   wrap.addEventListener('touchmove', (e) => { if (tracking) e.preventDefault(); }, { passive: false });
   wrap.addEventListener('touchend', (e) => {
     if (!tracking) return; tracking = false;
     const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { if (g.over) restart(); else if (!started) beginRun(g.dir); return; }
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { if (replay) endReplay(); else if (g.over) restart(); else if (!started) beginRun(g.dir); else if (paused) togglePause(); return; }
     press(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'RIGHT' : 'LEFT') : (dy > 0 ? 'DOWN' : 'UP'));
   });
 }

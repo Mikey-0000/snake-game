@@ -35,7 +35,7 @@ function startMode(id) {
   modeButtons.forEach((b) => b.classList.toggle('active', b.dataset.mode === id));
   $('modeDesc').textContent = MODES[id].desc;
   $('timeLabel').textContent = MODES[id].timeLimit ? 'Left' : 'Time';
-  showOverlay(MODES[id].name.toUpperCase(), MODES[id].desc, 'Press an arrow key or WASD to start', 'ready');
+  showOverlay(MODES[id].name.toUpperCase(), MODES[id].desc, (TOUCH ? 'Tap the board or an arrow to start' : 'Press an arrow key or WASD to start'), 'ready');
   renderLB();
 }
 
@@ -56,7 +56,7 @@ function presentOver() {
   const won = g.over === 'win' || g.over === 'goal';
   const title = won ? 'YOU WIN' : g.over === 'time' ? "TIME'S UP" : 'GAME OVER';
   const detail = g.mode.lbTime && g.over === 'goal' ? 'Time ' + fmtTimeMs(g.result()) : 'Score ' + g.score + ' · Length ' + g.snake.length;
-  showOverlay(title, OVER_TEXT[g.over] + ' · ' + detail, 'R or Enter: play again', 'over');
+  showOverlay(title, OVER_TEXT[g.over] + ' · ' + detail, (TOUCH ? 'Tap the board to play again' : 'R or Enter: play again'), 'over');
   if (DEATHS.includes(g.over) && g.history.length > 2) $('btnReplay').classList.remove('hidden');
   const eligible = !g.mode.lbTime || g.over === 'goal';       // a Sprint run only counts if you reached the goal
   if (!overSaved && eligible && lbQualifies(modeId, g.result())) {
@@ -73,7 +73,7 @@ function saveScore() {
   lbAdd(modeId, name, g.result(), g.snake.length);
   overSaved = true;
   $('nameForm').classList.add('hidden');
-  $('ovHint').textContent = 'Saved. R or Enter: play again';
+  $('ovHint').textContent = 'Saved. ' + (TOUCH ? 'Tap the board to play again' : 'R or Enter: play again');
   $('nameInput').blur();
   renderLB();
 }
@@ -81,7 +81,7 @@ function saveScore() {
 function togglePause() {
   if (!started || !g.alive) return;
   paused = !paused;
-  if (paused) showOverlay('PAUSED', '', 'P or any arrow key to resume · R to restart', 'paused');
+  if (paused) showOverlay('PAUSED', '', (TOUCH ? 'Tap the board or an arrow to resume' : 'P or any arrow key to resume · R to restart'), 'paused');
   else hideOverlay();
 }
 
