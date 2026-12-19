@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Mikey-0000">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Snake</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body data-theme="candy">
+<div id="bg" aria-hidden="true"></div>
+
+<div id="app">
+  <header class="top">
+    <h1 class="logo" aria-label="Snake"><span>S</span><span>N</span><span>A</span><span>K</span><span>E</span></h1>
+    <nav id="modeRow" class="pills" aria-label="Game mode"></nav>
+  </header>
+
+  <main class="grid">
+    <!-- left: numbers -->
+    <aside class="col left" aria-label="Scores">
+      <div class="card big"><span class="cap">Score</span><b id="score">0</b></div>
+      <div class="card big gold"><span class="cap" id="bestLabel">Best</span><b id="best">0</b></div>
+      <div class="row2">
+        <div class="card"><span class="cap">Length</span><b id="len">3</b></div>
+        <div class="card"><span class="cap" id="timeLabel">Time</span><b id="time">0:00</b></div>
+      </div>
+      <div class="card">
+        <span class="cap">Combo</span>
+        <div class="meter"><i id="comboBar"></i></div>
+        <b id="combo" class="combo">-</b>
+      </div>
+      <div class="card list">
+        <h3>This run</h3>
+        <dl>
+          <dt>Apples</dt><dd id="stApples">0</dd>
+          <dt>Apples / min</dt><dd id="stApm">0.0</dd>
+          <dt>Best combo</dt><dd id="stCombo">0</dd>
+          <dt>Gold stars</dt><dd id="stStars">0</dd>
+          <dt>Power-ups</dt><dd id="stPowers">0</dd>
+          <dt>Mice caught</dt><dd id="stMice">0</dd>
+          <dt>Speed</dt><dd id="stSpeed">9 / s</dd>
+        </dl>
+      </div>
+    </aside>
+
+    <!-- middle: the board -->
+    <section class="stage">
+      <div id="boardWrap">
+        <canvas id="board" width="720" height="480"></canvas>
+        <div id="effects" aria-live="polite">
+          <span id="chipSlow" class="chip slow hidden"></span><span id="chipGhost" class="chip ghost hidden"></span>
+          <span id="chipMagnet" class="chip magnet hidden"></span><span id="chipRev" class="chip rev hidden"></span>
+        </div>
+        <div id="replayTag">&#9664;&#9664; LAST MOMENTS &middot; any key to skip</div>
+        <div id="overlay" class="show ready">
+          <div class="ovbox">
+            <h2 id="ovTitle">CLASSIC</h2>
+            <p id="ovSub"></p>
+            <form id="nameForm" class="hidden" onsubmit="return false">
+              <input id="nameInput" maxlength="10" placeholder="Your name" autocomplete="off">
+              <button id="saveScore" type="button">Save</button>
+            </form>
+            <p id="ovHint" class="hint"></p>
+            <button id="btnReplay" class="hidden" type="button">Watch last moments (V)</button>
+          </div>
+        </div>
+      </div>
+      <p id="modeDesc" class="desc hidden"></p>
+      <div class="btns">
+        <button id="btnSound" type="button">Sound: on (M)</button>
+        <button id="btnMusic" type="button">Music: off (U)</button>
+        <button id="btnMotion" type="button">Motion: full</button>
+        <button id="btnReset" type="button">Reset scores</button>
+      </div>
+
+      <div id="touch" aria-label="On-screen arrows">
+        <button type="button" data-dir="UP" aria-label="Up">&#9650;</button>
+        <button type="button" data-dir="LEFT" aria-label="Left">&#9664;</button>
+        <button type="button" data-dir="DOWN" aria-label="Down">&#9660;</button>
+        <button type="button" data-dir="RIGHT" aria-label="Right">&#9654;</button>
+      </div>
+    </section>
+
+    <!-- right: options -->
+    <aside class="col right" aria-label="Options">
+      <div class="card">
+        <h3>Theme (T) <span id="themeName" class="sub"></span></h3>
+        <div id="themeRow" class="swatches"></div>
+      </div>
+      <div class="card">
+        <h3>Top 5 <span id="lbMode" class="sub"></span></h3>
+        <ol id="lb" class="lb"></ol>
+      </div>
+      <div class="card list">
+        <h3>All time</h3>
+        <dl>
+          <dt>Games</dt><dd id="tGames">0</dd>
+          <dt>Apples eaten</dt><dd id="tApples">0</dd>
+          <dt>Longest snake</dt><dd id="tLongest">0</dd>
+        </dl>
+      </div>
+      <div class="card keys">
+        <h3>Controls</h3>
+        <dl>
+          <dt class="w">Steer</dt><dd class="w"><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd></dd>
+          <dt class="w">or</dt><dd class="w"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd>
+          <dt>Pause</dt><dd><kbd>P</kbd></dd>
+          <dt>Restart</dt><dd><kbd>R</kbd></dd>
+          <dt>Mute</dt><dd><kbd>M</kbd></dd>
+          <dt>Music</dt><dd><kbd>U</kbd></dd>
+          <dt>Replay</dt><dd><kbd>V</kbd></dd>
+          <dt>Theme</dt><dd><kbd>T</kbd></dd>
+          <dt>Mode</dt><dd><kbd>1</kbd>-<kbd>8</kbd></dd>
+        </dl>
+      </div>
+    </aside>
+  </main>
+  <footer class="foot"><p id="verNote" class="ver"></p></footer>
+</div>
+
+<!-- plain scripts, not ES modules, so the page also works when opened from disk. Order matters. -->
+<script src="js/constants.js"></script>
+<script src="js/util.js"></script>
+<script src="js/game.js"></script>
+<script src="js/state.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/music.js"></script>
+<script src="js/leaderboard.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/render.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

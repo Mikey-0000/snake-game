@@ -1,0 +1,43 @@
+/* base.css: reset, fonts, the floating background, buttons and small shared pieces. Colours come from themes.css. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  font-family: var(--font, Consolas, 'Cascadia Mono', monospace); font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: radial-gradient(1200px 700px at 50% -10%, var(--bg2), var(--bg) 70%) fixed;
+  -webkit-user-select: none; user-select: none;
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+.hidden { display: none !important; }
+
+/* floating squares in the background */
+#bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+#bg i {
+  position: absolute; bottom: -60px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--snake-a), var(--snake-b));
+  opacity: 0.07; animation: drift linear infinite;
+}
+@keyframes drift { to { transform: translateY(-110vh) rotate(180deg); } }
+body.reduce #bg i { animation: none; display: none; }
+
+button {
+  font: inherit; color: var(--text); cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+  height: 28px; padding: 0 14px; line-height: 24px; font-size: 12px; letter-spacing: 0.04em;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+button:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+button:active { transform: scale(0.96); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: inherit; font-size: 11px; text-align: center;
+  background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px;
+}
+input {
+  font: inherit; font-size: 14px; color: var(--text); background: var(--board);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; width: 140px;
+  -webkit-user-select: text; user-select: text;
+}

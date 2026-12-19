@@ -1,0 +1,168 @@
+/* themes.css: one block of colours per theme, then a block for how the page looks and feels.
+   IMPORTANT: themes never change sizes (widths, heights, padding, border widths): every theme shares one layout (css/layout.css).
+   render.js reads --board, --grid, --snake-a/b, --food, --bonus, --rock, --eye. Canvas colours must be #rrggbb.
+   --skin picks the canvas drawing in js/skins.js (snake shape, food, rocks, board pattern, animations).
+   --ui-a/--ui-b/--ui-hot/--ui-gold/--ui-ink recolour the page (logo, big numbers, active button) separately from the snake.
+   Optional --ink switches the board to hand-drawn outlines (Notebook).
+   To add a theme: a block here, a skin in js/skins.js (optional), and an entry in THEMES (js/constants.js). */
+
+/* ================= PASTEL THEMES: colours ================= */
+body[data-theme="candy"] {
+  --font: 'Press Start 2P', 'Courier New', monospace; --dw: 400; --fs-cap: 10px; --fs-label: 10px; --fs-btn: 9px; --fs-num: 14px; --fs-big: 24px; --fs-row2: 13px; --fs-combo: 12px; --fs-logo: 22px; --fs-h2: clamp(20px,3.5vw,34px); --fs-body: 10px; --fs-ov: 11px;
+  --skin: candy;
+  --bg: #ffdbe9; --bg2: #fff6fa; --panel: rgba(255,255,255,0.8); --line: rgba(230,90,140,0.3);
+  --text: #5a2a40; --muted: #a8607f; --accent: #f06292; --accent2: #c79bff;
+  --board: #fff7fb; --grid: #ffd6e6; --snake-a: #ff8fb8; --snake-b: #c79bff;
+  --food: #ff4f70; --bonus: #ffd54a; --rock: #8fe0c8; --eye: #5a2a40;
+  --ui-a: #d63a77; --ui-b: #8a4fd0; --ui-hot: #d6264f; --ui-gold: #a87500; --ui-ink: #ffffff;
+}
+body[data-theme="meadow"] {
+  --font: 'Press Start 2P', 'Courier New', monospace; --dw: 400; --fs-cap: 10px; --fs-label: 10px; --fs-btn: 9px; --fs-num: 14px; --fs-big: 24px; --fs-row2: 13px; --fs-combo: 12px; --fs-logo: 22px; --fs-h2: clamp(20px,3.5vw,34px); --fs-body: 10px; --fs-ov: 11px;
+  --skin: meadow;
+  --bg: #e3f4d6; --bg2: #f6fcef; --panel: rgba(255,255,255,0.78); --line: rgba(90,140,70,0.35);
+  --text: #35472c; --muted: #6f8a5f; --accent: #7cc66a; --accent2: #e6e66a;
+  --board: #eaf8da; --grid: #d2ebb8; --snake-a: #5cbf58; --snake-b: #b4dc5a;
+  --food: #ff5f6d; --bonus: #ffd54a; --rock: #b9b2a3; --eye: #2f4a2a;
+  --ui-a: #3a8a36; --ui-b: #7a8c14; --ui-hot: #d63c3c; --ui-gold: #a87500; --ui-ink: #ffffff;
+}
+body[data-theme="starlight"] {
+  --font: 'Press Start 2P', 'Courier New', monospace; --dw: 400; --fs-cap: 10px; --fs-label: 10px; --fs-btn: 9px; --fs-num: 14px; --fs-big: 24px; --fs-row2: 13px; --fs-combo: 12px; --fs-logo: 22px; --fs-h2: clamp(20px,3.5vw,34px); --fs-body: 10px; --fs-ov: 11px;
+  --skin: starlight;
+  --bg: #d9d0ff; --bg2: #f3eeff; --panel: rgba(255,255,255,0.55); --line: rgba(120,100,210,0.35);
+  --text: #342a63; --muted: #7d70b0; --accent: #a08cf0; --accent2: #ffc6e8;
+  --board: #9a8de0; --grid: #b8a9f0; --snake-a: #fff2a8; --snake-b: #ffc0e6;
+  --food: #8ff0dc; --bonus: #ffffff; --rock: #ece6ff; --eye: #2b2150;
+  --ui-a: #6650cc; --ui-b: #b8428e; --ui-hot: #d9602f; --ui-gold: #a87500; --ui-ink: #ffffff;
+}
+body[data-theme="pixel"] {
+  --font: 'Press Start 2P', 'Courier New', monospace; --dw: 400; --fs-cap: 10px; --fs-label: 10px; --fs-btn: 9px; --fs-num: 14px; --fs-big: 24px; --fs-row2: 13px; --fs-combo: 12px; --fs-logo: 22px; --fs-h2: clamp(20px,3.5vw,34px); --fs-body: 10px; --fs-ov: 11px;
+  --skin: pixel;
+  --bg: #ffe0cb; --bg2: #fff4ea; --panel: #fff8f1; --line: rgba(120,60,30,0.45);
+  --text: #4a2a1c; --muted: #94644c; --accent: #ff9e7a; --accent2: #ffcf6e;
+  --board: #fff2e6; --grid: #ffdcc2; --snake-a: #ff9e7a; --snake-b: #ffcf6e;
+  --food: #f04a4a; --bonus: #8f7bf0; --rock: #d8b8a4; --eye: #5a3322;
+  --ui-a: #c8502a; --ui-b: #b8801a; --ui-hot: #d63030; --ui-gold: #6a4bc8; --ui-ink: #ffffff;
+}
+body[data-theme="lagoon"] {
+  --font: 'Press Start 2P', 'Courier New', monospace; --dw: 400; --fs-cap: 10px; --fs-label: 10px; --fs-btn: 9px; --fs-num: 14px; --fs-big: 24px; --fs-row2: 13px; --fs-combo: 12px; --fs-logo: 22px; --fs-h2: clamp(20px,3.5vw,34px); --fs-body: 10px; --fs-ov: 11px;
+  --skin: lagoon;
+  --bg: #d6f0fb; --bg2: #effaff; --panel: rgba(255,255,255,0.62); --line: rgba(60,140,190,0.35);
+  --text: #234b63; --muted: #5f8fa8; --accent: #4fb6e0; --accent2: #7fe9cf;
+  --board: #b4e3f4; --grid: #7cc3e2; --snake-a: #7fe9cf; --snake-b: #d3b0ff;
+  --food: #ff9078; --bonus: #ffe066; --rock: #ffdcd2; --eye: #1f4a66;
+  --ui-a: #1f7fb5; --ui-b: #7b5fc8; --ui-hot: #d6503a; --ui-gold: #a87500; --ui-ink: #ffffff;
+}
+body[data-theme="honey"] {
+  --font: 'Press Start 2P', 'Courier New', monospace; --dw: 400; --fs-cap: 10px; --fs-label: 10px; --fs-btn: 9px; --fs-num: 14px; --fs-big: 24px; --fs-row2: 13px; --fs-combo: 12px; --fs-logo: 22px; --fs-h2: clamp(20px,3.5vw,34px); --fs-body: 10px; --fs-ov: 11px;
+  --skin: honey;
+  --bg: #ffefba; --bg2: #fffbe8; --panel: rgba(255,252,238,0.85); --line: rgba(170,120,30,0.4);
+  --text: #5a4217; --muted: #a08340; --accent: #f2b84b; --accent2: #c08a52;
+  --board: #fff6d6; --grid: #f1d684; --snake-a: #ffc83d; --snake-b: #a8723e;
+  --food: #ff8fb0; --bonus: #8f7bf0; --rock: #e0c98f; --eye: #4a3210;
+  --ui-a: #b8801a; --ui-b: #8a5a2b; --ui-hot: #d6456c; --ui-gold: #6a4bc8; --ui-ink: #ffffff;
+}
+body[data-theme="cloud"] {
+  --font: 'Press Start 2P', 'Courier New', monospace; --dw: 400; --fs-cap: 10px; --fs-label: 10px; --fs-btn: 9px; --fs-num: 14px; --fs-big: 24px; --fs-row2: 13px; --fs-combo: 12px; --fs-logo: 22px; --fs-h2: clamp(20px,3.5vw,34px); --fs-body: 10px; --fs-ov: 11px;
+  --skin: cloud;
+  --bg: #d9e8fb; --bg2: #f4f8ff; --panel: rgba(255,255,255,0.85); --line: rgba(100,120,180,0.3);
+  --text: #33406a; --muted: #7a87ad; --accent: #8fa8e8; --accent2: #ffb3d1;
+  --board: #c4dcff; --grid: #f3f8ff; --snake-a: #ff9ec4; --snake-b: #b49cff;
+  --food: #ff8a80; --bonus: #ffd54a; --rock: #a9b4d0; --eye: #33406a;
+  --ui-a: #d04a88; --ui-b: #6a54d0; --ui-hot: #d4506c; --ui-gold: #a87500; --ui-ink: #ffffff;
+}
+
+/* ================= PASTEL THEMES: how the page looks and feels (colours, shapes, fonts, decoration only) ================= */
+/* --- Candy Shop: bubbly, glossy, polka dots --- */
+body[data-theme="candy"] {
+  background: radial-gradient(circle, rgba(255,255,255,0.75) 3px, transparent 4px) 0 0 / 34px 34px, radial-gradient(1200px 700px at 50% -10%, var(--bg2), var(--bg) 70%) fixed; }
+body[data-theme="candy"] .logo { filter: drop-shadow(0 3px 0 #fff); }
+body[data-theme="candy"] .card { border-color: #fff; border-radius: 22px; box-shadow: 0 6px 0 rgba(240,98,146,0.22); }
+body[data-theme="candy"] button { border: 2px solid #fff; box-shadow: 0 3px 0 rgba(240,98,146,0.3); font-weight: 700; }
+body[data-theme="candy"] button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(240,98,146,0.3); }
+body[data-theme="candy"] #boardWrap { border-radius: 26px; box-shadow: 0 0 0 6px #fff, 0 0 0 9px var(--accent), 0 14px 0 6px rgba(240,98,146,0.22); }
+body[data-theme="candy"] #bg i { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffffcc, var(--snake-a) 60%); opacity: 0.4; }
+
+/* --- Meadow: picnic blanket, storybook serif, stitched edges --- */
+body[data-theme="meadow"] {
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.4) 0 28px, transparent 28px 56px), repeating-linear-gradient(90deg, rgba(255,255,255,0.4) 0 28px, transparent 28px 56px), radial-gradient(1200px 700px at 50% -10%, var(--bg2), var(--bg) 70%) fixed; }
+body[data-theme="meadow"] .logo { font-style: italic; }
+body[data-theme="meadow"] .card { border-color: #fff; border-radius: 20px 4px 20px 4px; outline: 2px dashed var(--line); outline-offset: -9px; }
+body[data-theme="meadow"] button, body[data-theme="meadow"] .pill.active { border-radius: 14px 4px 14px 4px; }
+body[data-theme="meadow"] #boardWrap { border-radius: 10px; box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--accent), 0 10px 18px 6px rgba(80,140,60,0.28); }
+body[data-theme="meadow"] #bg i { border-radius: 50% 0 50% 0; background: #8fd16a; opacity: 0.28; }
+
+/* --- Starlight: dusk sky, stars, soft glow --- */
+body[data-theme="starlight"] {
+  background: radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(1.5px 1.5px at 90px 80px, #fff, transparent), radial-gradient(2px 2px at 150px 20px, #ffe9a0, transparent), radial-gradient(1.5px 1.5px at 60px 140px, #fff, transparent), radial-gradient(2px 2px at 170px 150px, #fff, transparent),
+    linear-gradient(180deg, #cdc3ff 0%, #ecd6f4 100%) fixed;
+  background-size: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, auto; }
+body[data-theme="starlight"] .logo { font-weight: 300; filter: drop-shadow(0 0 10px rgba(160,140,240,0.7)); }
+body[data-theme="starlight"] .card { border-color: rgba(255,255,255,0.75); border-radius: 18px; box-shadow: 0 0 26px rgba(150,130,230,0.35); }
+body[data-theme="starlight"] #boardWrap { border-radius: 18px; box-shadow: 0 0 0 3px rgba(255,255,255,0.85), 0 0 44px 6px rgba(170,150,255,0.65); }
+body[data-theme="starlight"] #overlay { color: #fff; }
+body[data-theme="starlight"] .ovbox h2, body[data-theme="starlight"] #overlay.over h2 { background: linear-gradient(90deg, #ffffff, #fff2a8); -webkit-background-clip: text; background-clip: text; }
+body[data-theme="starlight"] .ovbox .hint { color: #e8e2ff; }
+body[data-theme="starlight"] #bg i { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); background: #ffd95a; opacity: 0.55; }
+
+/* --- Pixel Peach: 8-bit, hard edges and hard shadows --- */
+body[data-theme="pixel"] {
+  background: conic-gradient(rgba(255,255,255,0.4) 25%, transparent 0 50%, rgba(255,255,255,0.4) 0 75%, transparent 0) 0 0 / 40px 40px, var(--bg); }
+body[data-theme="pixel"] .logo { filter: drop-shadow(4px 4px 0 var(--text)); }
+body[data-theme="pixel"] .card { border-color: var(--text); border-radius: 0; box-shadow: 5px 5px 0 var(--accent); }
+body[data-theme="pixel"] button, body[data-theme="pixel"] kbd, body[data-theme="pixel"] input { border: 2px solid var(--text); border-radius: 0; box-shadow: 3px 3px 0 var(--text); }
+body[data-theme="pixel"] kbd { box-shadow: 2px 2px 0 var(--text); }
+body[data-theme="pixel"] button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--text); }
+body[data-theme="pixel"] .swatch, body[data-theme="pixel"] .meter, body[data-theme="pixel"] .chip { border-radius: 0; }
+body[data-theme="pixel"] #boardWrap { border-radius: 0; box-shadow: 0 0 0 5px var(--text), 8px 8px 0 5px var(--accent); }
+body[data-theme="pixel"] #board { border-radius: 0; }
+body[data-theme="pixel"] #bg i { border-radius: 0; background: var(--snake-a); opacity: 0.3; }
+
+/* --- Lagoon: shallow water, bubbles, round and airy --- */
+body[data-theme="lagoon"] {
+  background: linear-gradient(180deg, #eaf9ff 0%, #c4e9f7 60%, #a7dcef 100%) fixed; }
+body[data-theme="lagoon"] .logo { filter: drop-shadow(0 2px 0 rgba(255,255,255,0.8)); }
+body[data-theme="lagoon"] .card { border-color: rgba(255,255,255,0.9); border-radius: 28px; box-shadow: inset 0 0 22px rgba(255,255,255,0.55), 0 8px 20px rgba(60,140,190,0.16); }
+body[data-theme="lagoon"] button { border: 2px solid rgba(255,255,255,0.9); }
+body[data-theme="lagoon"] #boardWrap { border-radius: 32px; box-shadow: 0 0 0 6px rgba(255,255,255,0.92), 0 0 0 8px #8fd0e8, 0 12px 26px 6px rgba(60,140,190,0.32); }
+body[data-theme="lagoon"] #bg i { border-radius: 50%; background: transparent; border: 2px solid #fff; opacity: 0.75; }
+
+/* --- Honeycomb: hexagons, bee stripes --- */
+body[data-theme="honey"] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23ecc86a' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23ecc86a' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 56px 100px, radial-gradient(1200px 700px at 50% -10%, var(--bg2), var(--bg) 70%) fixed; }
+body[data-theme="honey"] .card { border-color: transparent; border-radius: 10px;
+  background: linear-gradient(var(--panel), var(--panel)) padding-box, repeating-linear-gradient(45deg, #f2b84b 0 9px, #7a5224 9px 18px) border-box; box-shadow: 3px 4px 0 rgba(138,90,43,0.2); }
+body[data-theme="honey"] button, body[data-theme="honey"] .pill.active { border-radius: 10px; }
+body[data-theme="honey"] #boardWrap { border-radius: 6px; box-shadow: 0 0 0 7px var(--accent), 0 0 0 9px #7a5224, 9px 9px 0 7px rgba(138,90,43,0.25); }
+body[data-theme="honey"] #bg i { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); background: var(--accent); opacity: 0.3; border-radius: 0; }
+
+/* --- Cloud Nine: sky, floating soft cards, big rounded corners --- */
+body[data-theme="cloud"] {
+  background: linear-gradient(180deg, #bcd8fb 0%, #e3eefc 55%, #fdf3f8 100%) fixed; }
+body[data-theme="cloud"] .logo { filter: drop-shadow(0 3px 0 #fff); }
+body[data-theme="cloud"] .card { border-color: transparent; border-radius: 30px; box-shadow: 0 12px 30px rgba(110,130,190,0.22); }
+body[data-theme="cloud"] button { border-color: transparent; box-shadow: 0 4px 12px rgba(110,130,190,0.25); }
+body[data-theme="cloud"] #boardWrap { border-radius: 36px; box-shadow: 0 0 0 6px #fff, 0 16px 36px 6px rgba(110,130,190,0.32); }
+body[data-theme="cloud"] #bg i { border-radius: 40px; background: #fff; opacity: 0.7; height: 18px !important; }
+
+/* ================= NOTEBOOK: lined paper, red margin, blue-black ink ================= */
+body[data-theme="notebook"] {
+  --font: 'Press Start 2P', 'Courier New', monospace; --dw: 400; --fs-cap: 10px; --fs-label: 10px; --fs-btn: 9px; --fs-num: 14px; --fs-big: 24px; --fs-row2: 13px; --fs-combo: 12px; --fs-logo: 22px; --fs-h2: clamp(20px,3.5vw,34px); --fs-body: 10px; --fs-ov: 11px;
+  --bg: #fdfbf0; --bg2: #fdfbf0; --panel: rgba(255,254,248,0.9); --line: rgba(58,74,120,0.4);
+  --text: #2a3550; --muted: #6b7694; --accent: #4a78d0; --accent2: #e0505a;
+  --board: #fffefa; --grid: #dbe6f7; --snake-a: #8fc4f0; --snake-b: #c3a5ea;
+  --food: #ef6a74; --bonus: #f2b705; --rock: #e4e4ea; --eye: #2a3550; --ink: #2a3550;
+  --ui-a: #2a3550; --ui-b: #3a4a78; --ui-hot: #e0505a; --ui-gold: #c98a00; --ui-ink: #ffffff;
+  background: repeating-linear-gradient(180deg, transparent 0 19px, rgba(80,130,210,0.34) 19px 20px, transparent 20px 24px), #fdfbf0;
+}
+/* the 24px lines match the 24px rows of the shared layout, so text sits on the lines */
+body[data-theme="notebook"] #app::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: rgba(224,80,90,0.55); }
+body[data-theme="notebook"] #bg { display: none; }
+body[data-theme="notebook"] .logo { font-style: italic; position: relative; top: 5px; }
+body[data-theme="notebook"] .card { background: transparent; border-color: rgba(58,74,120,0.5); border-radius: 6px; box-shadow: 2px 3px 0 rgba(58,74,120,0.16); }
+body[data-theme="notebook"] .card.big b { position: relative; top: 4px; }
+body[data-theme="notebook"] #boardWrap { border-radius: 6px; box-shadow: 0 0 0 2px #3a4a78, 4px 5px 0 2px rgba(58,74,120,0.25); }
+body[data-theme="notebook"] #board { border-radius: 4px; }
+body[data-theme="notebook"] #overlay { background: rgba(253,251,240,0.92); }
+body[data-theme="notebook"] kbd { border-color: #2a3550; background: #fff; box-shadow: 0 2px 0 #2a3550; }
+body[data-theme="notebook"] .pill.active { background: #3a4a78; color: #fff; }
+body[data-theme="notebook"] .swatch { border-color: #2a3550; }
